@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+
+IFS=/ read -r protocol _ domain <<< "$1"
+
+echo "$protocol"
+### because of // ####     _ = "" 
+echo "$domain"
+

@@ -1,0 +1,11 @@
+# /* bash's build-in option /dev/tcp (not present on filesystem) */
+
+# opening 3 as a filediscriptor and holding it open with exec
+# <> symbol means both read & write privilage
+exec 3<> /dev/tcp/example.com/80
+
+printf'GET / HTTP/1.1\r\nHost:example.com\r\nConnection:close\r\n\r\n' >&3
+
+cat <&3
+
+exec 3<&- ## closing filediscriptor 3

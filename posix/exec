@@ -1,0 +1,14 @@
+
+exec 3> filename
+# the above will open a Write-Only filediscriptor at /proc/self/fd/3
+
+exec 3< filename for read only
+
+exec 3<> filename # opens a read and write [ lrwx------ ]
+
+# strange thing is after read one time, we can't read it from beginning.
+# the EOF of filediscriptor will only read and write where it left of, If you want to
+# write from top create new file discriptor 
+
+# must close filediscriptor after use, {don't know why|}
+exec 3<&-   # to close fd

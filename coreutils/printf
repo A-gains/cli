@@ -1,0 +1,3 @@
+# move to top-right corner "\e0;0H" and clear the screen "/e2J"
+
+printf "\e[0;0H\e[2J"
